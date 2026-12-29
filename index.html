@@ -1,386 +1,1021 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#020617">
-<meta name="mobile-web-app-capable" content="yes">
-<title>Jefri Bot AI</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-*{box-sizing:border-box} body{font-family:'Plus+Jakarta+Sans',sans-serif;margin:0;padding:0}
-::-webkit-scrollbar{width:5px;height:5px} ::-webkit-scrollbar-thumb{background:rgba(148,163,184,.25);border-radius:9999px}
-.prose-chat pre{background:#020617;border:1px solid #1e293b;border-radius:.75rem;margin:.75rem 0;overflow:hidden}
-.prose-chat pre code{display:block;padding:.85rem;overflow-x:auto;font-size:.8rem;line-height:1.5}
-.prose-chat p{margin-bottom:.5rem} .prose-chat ul{list-style:disc;padding-left:1.25rem;margin-bottom:.5rem} .prose-chat ol{list-style:decimal;padding-left:1.25rem;margin-bottom:.5rem}
-.prose-chat code:not(pre code){background:rgba(99,102,241,.2);color:#c7d2fe;padding:.1rem .35rem;border-radius:.3rem;font-size:.85em}
-#qr-reader video{border-radius:12px!important}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jefri Bot AI - Asisten Cerdas Tanpa Batas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+        * { box-sizing: border-box; }
+        body { font-family: 'Plus+Jakarta+Sans', sans-serif; margin: 0; padding: 0; }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 9999px; }
+        .wave-bar { animation: waveAnim 0.8s infinite ease-in-out alternate; }
+        .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+        .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+        @keyframes waveAnim { 0% { height: 6px; } 100% { height: 22px; } }
+        .prose-chat pre { background: #020617; border: 1px solid #1e293b; border-radius: 0.75rem; margin: 0.75rem 0; overflow: hidden; }
+        .prose-chat pre code { display: block; padding: 0.85rem; overflow-x: auto; font-size: 0.8rem; line-height: 1.5; }
+        .prose-chat p { margin-bottom: 0.5rem; }
+        .prose-chat p:last-child { margin-bottom: 0; }
+        .prose-chat ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 0.5rem; }
+        .prose-chat ol { list-style: decimal; padding-left: 1.25rem; margin-bottom: 0.5rem; }
+        .prose-chat code:not(pre code) { background: rgba(99, 102, 241, 0.2); color: #c7d2fe; padding: 0.1rem 0.35rem; border-radius: 0.3rem; font-size: 0.85em; }
+    </style>
 </head>
-<body class="bg-slate-950 text-slate-100 h-dvh flex overflow-hidden select-none">
+<body class="bg-slate-950 text-slate-100 h-dvh flex overflow-hidden select-none sm:select-auto">
 
-<aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 border-r border-slate-800 flex flex-col transition-transform duration-200 -translate-x-full md:translate-x-0 md:static">
-<div class="p-4 border-b border-slate-800 flex items-center justify-between">
-<div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center font-bold text-white shadow-lg">J</div><div><div class="font-bold text-sm text-white">Jefri Bot AI</div><div class="text-[11px] text-emerald-400 font-medium">Aktif • Tanpa Batas</div></div></div>
-<button type="button" onclick="toggleSidebar()" class="md:hidden p-1.5 text-slate-400 bg-slate-800 rounded-lg">✕</button></div>
-<div class="p-3 space-y-2">
-<button type="button" onclick="playPop();newChat()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl">+ Obrolan Baru</button>
-<button type="button" onclick="toggleSfx()" class="w-full py-2 px-3 bg-slate-800 text-slate-200 text-xs rounded-xl flex items-center justify-between border border-slate-700"><span>🎧 Efek Suara ASMR</span><span id="sfxStatusText" class="text-emerald-400 font-bold">ON</span></button></div>
-<div id="sessionList" class="flex-1 overflow-y-auto px-3 space-y-1.5"></div>
-<div class="p-3 border-t border-slate-800 space-y-2">
-<button type="button" onclick="playChime();openDonateModal()" class="w-full py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 text-white text-xs font-semibold rounded-xl">💖 Traktir / Donasi</button>
-<div class="text-[10px] text-slate-500 text-center">Jefri Bot Engine v8.3</div></div>
-</aside>
+    <!-- SIDEBAR RIWAYAT -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 border-r border-slate-800 flex flex-col transition-transform duration-200 -translate-x-full md:translate-x-0 md:static">
+        <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center font-bold text-white shadow-lg">J</div>
+                <div>
+                    <div class="font-bold text-sm text-white">Jefri Bot AI</div>
+                    <div class="text-[11px] text-emerald-400 font-medium">Aktif • Tanpa Batas</div>
+                </div>
+            </div>
+            <button type="button" onclick="playClick(); toggleSidebar()" class="md:hidden p-1.5 text-slate-400 hover:text-white rounded-lg bg-slate-800">✕</button>
+        </div>
 
-<main class="flex-1 flex flex-col h-full bg-slate-950 relative min-w-0">
-<header class="h-14 border-b border-slate-800 bg-slate-900/80 px-3 sm:px-4 flex items-center justify-between shrink-0 z-10">
-<div class="flex items-center gap-2.5"><button type="button" onclick="toggleSidebar()" class="md:hidden p-2 text-slate-300 bg-slate-800 rounded-lg">☰</button><div class="flex items-center gap-2 px-3 py-1.5 bg-slate-800 rounded-lg border border-slate-700 text-xs font-medium">⚡ <span>Jefri Flash ASMR</span></div></div>
-<div class="flex items-center gap-2">
-<button type="button" id="passHeaderBtn" onclick="openPassModal()" class="hidden px-2.5 py-1.5 bg-slate-800 text-indigo-300 border border-slate-700 text-xs rounded-lg">🔑 <span class="hidden sm:inline">Password</span></button>
-<button type="button" onclick="toggleSfx()" id="sfxHeaderBtn" class="p-1.5 bg-slate-800 text-emerald-400 border border-slate-700 text-xs rounded-lg">🔊</button>
-<button type="button" onclick="openDonateModal()" class="sm:hidden px-2.5 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[11px] rounded-lg">💖 Donasi</button>
-<span id="statusBadge" class="px-2.5 py-1 rounded-full text-[11px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Siap</span></div>
-</header>
+        <div class="p-3 space-y-2">
+            <button type="button" onclick="playPop(); newChat()" class="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-2 shadow-md transition">
+                <span>+</span> Obrolan Baru
+            </button>
+            <button type="button" id="sfxToggleBtn" onclick="toggleSfx()" class="w-full py-2 px-3 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium rounded-xl flex items-center justify-between border border-slate-700 transition">
+                <span>🎧 Efek Suara ASMR</span>
+                <span id="sfxStatusText" class="text-emerald-400 font-bold">ON</span>
+            </button>
+        </div>
 
-<div id="messagesBox" class="flex-1 overflow-y-auto p-3 sm:p-5 space-y-5 select-text">
-<div id="emptyState" class="max-w-xl mx-auto text-center py-8 sm:py-12 space-y-5">
-<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 mx-auto flex items-center justify-center text-2xl font-bold text-white shadow-xl">J</div>
-<div class="space-y-1.5"><h2 class="text-xl sm:text-2xl font-bold text-white">Halo, saya Jefri Bot!</h2><p class="text-xs sm:text-sm text-slate-400">Dilengkapi efek suara ASMR lembut saat mengetik & mengobrol agar tidak kesepian.</p></div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left pt-2">
-<button type="button" onclick="quickPrompt('Buatkan aplikasi kalkulator web lengkap dalam satu file HTML siap unduh')" class="p-3.5 bg-slate-900 border border-slate-800 rounded-xl text-left space-y-1"><div class="text-xs font-semibold text-indigo-400">📄 Buat File Siap Unduh</div><div class="text-[11px] text-slate-400">Buat kode HTML, Python, CSV, atau teks lalu unduh langsung.</div></button>
-<button type="button" onclick="openDonateModal()" class="p-3.5 bg-slate-900 border border-slate-800 rounded-xl text-left space-y-1"><div class="text-xs font-semibold text-amber-400">💖 Traktir & Dukung Kami</div><div class="text-[11px] text-slate-400">Dukung via Trakteer (teer.id/cadangan_akum).</div></button></div>
-</div></div>
+        <div id="sessionList" class="flex-1 overflow-y-auto px-3 space-y-1.5"></div>
 
-<div id="attachBar" class="hidden px-3 sm:px-5 pt-2"><div class="max-w-3xl mx-auto bg-slate-900 border border-slate-700 rounded-xl p-2 flex items-center justify-between gap-2"><div id="attachInfo" class="flex items-center gap-2.5 overflow-hidden text-xs"></div><button type="button" onclick="removeAttachment()" class="p-1.5 text-slate-400">✕</button></div></div>
+        <div class="p-3 border-t border-slate-800 space-y-2">
+            <button type="button" onclick="playChime(); openDonateModal()" class="w-full py-2.5 px-3 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-2 shadow-md transition">
+                💖 Traktir / Donasi
+            </button>
+            <div class="text-[10px] text-slate-500 text-center">Jefri Bot Engine v7.10 Gemini & Groq Dual API Edition</div>
+        </div>
+    </aside>
 
-<div class="p-3 sm:p-4 bg-slate-900/70 border-t border-slate-800 shrink-0">
-<div class="max-w-3xl mx-auto bg-slate-900 border border-slate-700/80 focus-within:border-indigo-500 rounded-2xl p-2 shadow-lg">
-<textarea id="promptInput" rows="1" placeholder="Ketik pesan di sini..." class="w-full bg-transparent text-slate-100 placeholder-slate-500 text-sm px-2 py-1 focus:outline-none resize-none max-h-32"></textarea>
-<div class="flex items-center justify-between pt-1.5 mt-1 border-t border-slate-800/80 px-1">
-<div class="flex items-center gap-1"><input type="file" id="filePicker" class="hidden" onchange="onFilePicked(event)"><button type="button" onclick="document.getElementById('filePicker').click()" class="p-2 text-slate-400 hover:text-white rounded-xl text-sm">📎</button><button type="button" onclick="openDonateModal()" class="p-2 text-amber-400 rounded-xl text-sm">💖 <span class="hidden sm:inline text-xs">Donasi</span></button></div>
-<button type="button" onclick="handleSend()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl">Kirim ➔</button></div></div></div>
-</main>
+    <!-- AREA UTAMA -->
+    <main class="flex-1 flex flex-col h-full bg-slate-950 relative min-w-0" id="mainArea">
+        
+        <!-- HEADER -->
+        <header class="h-14 border-b border-slate-800 bg-slate-900/80 backdrop-blur px-3 sm:px-4 flex items-center justify-between shrink-0 z-10">
+            <div class="flex items-center gap-2.5">
+                <button type="button" onclick="playClick(); toggleSidebar()" class="md:hidden p-2 text-slate-300 hover:text-white bg-slate-800/80 rounded-lg">☰</button>
+                <div class="flex items-center gap-2 px-3 py-1.5 bg-slate-800 rounded-lg border border-slate-700 text-xs font-medium text-slate-100">
+                    <span>⚡</span> <span>Jefri Flash ASMR</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="playClick(); openPassModal()" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-700 text-xs font-medium rounded-lg flex items-center gap-1" title="Atur Password Akses">🔑 <span class="hidden sm:inline">Password</span></button>
+                <button type="button" onclick="toggleSfx()" id="sfxHeaderBtn" class="p-1.5 bg-slate-800 text-emerald-400 border border-slate-700 text-xs rounded-lg" title="Suara ASMR">🔊</button>
+                <button type="button" onclick="playChime(); openDonateModal()" class="sm:hidden px-2.5 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[11px] font-medium rounded-lg">💖 Donasi</button>
+                <span id="statusBadge" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Siap</span>
+            </div>
+        </header>
 
-<div id="passModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
-<div class="bg-slate-900 border border-slate-700 w-full max-w-sm rounded-2xl p-5 space-y-4 shadow-2xl text-center relative max-h-[90vh] overflow-y-auto">
-<button type="button" id="closePassBtn" onclick="closePassModal();stopQRScan()" class="absolute top-3.5 right-3.5 text-slate-400 p-1">✕</button>
-<div class="w-12 h-12 rounded-2xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 mx-auto flex items-center justify-center text-2xl">🔐</div>
-<div class="space-y-1"><h3 class="font-bold text-base text-white">Masuk Jefri Bot</h3><p class="text-xs text-slate-400">Scan QR pelanggan atau masukkan kode manual.</p></div>
-<div id="qrScanArea" class="hidden space-y-2"><div id="qr-reader" class="w-full rounded-xl overflow-hidden bg-slate-950 border border-slate-700"></div><p id="qrStatus" class="text-[11px] text-slate-400">Arahkan kamera ke QR Code...</p><button type="button" onclick="stopQRScan()" class="w-full py-2 bg-rose-600/20 text-rose-300 border border-rose-500/30 text-xs font-semibold rounded-xl">Batalkan Scan</button></div>
-<div class="space-y-2.5 text-left">
-<input type="password" id="passInput" placeholder="Masukkan password di sini..." class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none">
-<p id="passError" class="hidden text-[11px] text-rose-400">Password tidak boleh kosong!</p>
-<p id="qr-result" class="hidden text-[11px] text-emerald-400 text-center font-medium"></p>
-<div class="text-[11px] text-slate-400 text-center pt-1">Belum punya password? <a href="https://wa.me/6287882787725" target="_blank" class="text-emerald-400 font-semibold">Chat WhatsApp ↗</a></div></div>
-<div class="space-y-2 pt-1">
-<button type="button" onclick="openScanQR()" class="w-full py-3 bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-xs font-bold rounded-xl shadow-lg">📷 Scan QR Code Pelanggan</button>
-<label class="block w-full py-2.5 bg-slate-800 border border-slate-700 text-white text-xs font-bold rounded-xl cursor-pointer">🖼️ Upload Foto QR<input type="file" accept="image/*" class="hidden" onchange="scanQRFromFile(event)"></label>
-<button type="button" id="savePassBtn" onclick="savePassword()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 disabled:cursor-not-allowed text-white text-xs font-bold rounded-xl">Simpan & Aktifkan</button>
-<p class="text-[10px] text-slate-500 text-center">QR berisi kode akses, otomatis divalidasi & langsung login.</p></div>
-</div></div>
+        <!-- DAFTAR PESAN -->
+        <div id="messagesBox" class="flex-1 overflow-y-auto p-3 sm:p-5 space-y-5 select-text">
+            <div id="emptyState" class="max-w-xl mx-auto text-center py-8 sm:py-12 space-y-5">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 mx-auto flex items-center justify-center text-2xl font-bold text-white shadow-xl">J</div>
+                <div class="space-y-1.5">
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">Halo, saya Jefri Bot!</h2>
+                    <p class="text-xs sm:text-sm text-slate-400">Dilengkapi efek suara ASMR lembut saat mengetik & mengobrol agar tidak kesepian.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left pt-2">
+                    <button type="button" onclick="playPop(); quickPrompt('Buatkan aplikasi kalkulator web lengkap dalam satu file HTML siap unduh')" class="p-3.5 bg-slate-900 hover:bg-slate-800/90 border border-slate-800 rounded-xl transition text-left space-y-1">
+                        <div class="text-xs font-semibold text-indigo-400">📄 Buat File Siap Unduh</div>
+                        <div class="text-[11px] text-slate-400">Buat kode HTML, Python, CSV, atau teks lalu unduh langsung.</div>
+                    </button>
+                    
+                    <button type="button" onclick="playChime(); openDonateModal()" class="p-3.5 bg-slate-900 hover:bg-slate-800/90 border border-slate-800 rounded-xl transition text-left space-y-1">
+                        <div class="text-xs font-semibold text-amber-400">💖 Traktir & Dukung Kami</div>
+                        <div class="text-[11px] text-slate-400">Dukung via Trakteer (teer.id/cadangan_akum) atau QRIS.</div>
+                    </button>
+                </div>
+            </div>
+        </div>
 
-<div id="donateModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-<div class="bg-slate-900 border border-slate-700 w-full max-w-sm rounded-2xl p-5 space-y-4 shadow-2xl text-center relative">
-<button type="button" onclick="closeDonateModal()" class="absolute top-3.5 right-3.5 text-slate-400 p-1">✕</button>
-<div class="w-16 h-16 rounded-2xl bg-amber-500/20 text-amber-400 border border-amber-500/30 mx-auto flex items-center justify-center text-3xl">💖</div>
-<div class="space-y-1"><h3 class="font-bold text-base text-white">Dukung Jefri Bot</h3><p class="text-xs text-slate-400">Makasih udah mau traktir! Dukungan lo bikin Jefri Bot tetep hidup.</p></div>
-<div class="bg-slate-800 border border-slate-700 rounded-2xl p-4 space-y-2"><div class="text-2xl">☕</div><div class="text-xs font-semibold text-white">Traktir via Trakteer</div><div class="text-[11px] text-slate-400">Bisa via QRIS, E-Wallet, Transfer Bank.</div></div>
-<div class="space-y-2"><a href="https://teer.id/cadangan_akum" target="_blank" class="block w-full py-3 bg-gradient-to-r from-red-600 to-rose-600 text-white text-xs font-bold rounded-xl">☕ Traktir via Trakteer (teer.id/cadangan_akum)</a><button type="button" onclick="closeDonateModal()" class="w-full py-2 bg-slate-800 text-slate-300 text-xs rounded-xl">Tutup</button></div>
-</div></div>
+        <!-- PRATINJAU LAMPIRAN -->
+        <div id="attachBar" class="hidden px-3 sm:px-5 pt-2">
+            <div class="max-w-3xl mx-auto bg-slate-900 border border-slate-700 rounded-xl p-2 flex items-center justify-between gap-2">
+                <div id="attachInfo" class="flex items-center gap-2.5 overflow-hidden text-xs"></div>
+                <button type="button" onclick="playClick(); removeAttachment()" class="p-1.5 text-slate-400 hover:text-rose-400 rounded-lg">✕</button>
+            </div>
+        </div>
 
-<div id="fileModal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-3"><div class="bg-slate-900 border border-slate-700 w-full max-w-3xl rounded-2xl flex flex-col max-h-[85vh]"><div class="p-3.5 border-b border-slate-800 flex items-center justify-between gap-2"><span id="modalFileName" class="font-mono text-xs font-bold truncate">file.txt</span><div class="flex gap-2"><button type="button" onclick="copyModalFile()" class="px-2.5 py-1.5 bg-slate-800 text-xs rounded-lg">Salin</button><button type="button" onclick="downloadModalFile()" class="px-3 py-1.5 bg-indigo-600 text-white text-xs rounded-lg">Unduh</button><button type="button" onclick="document.getElementById('fileModal').classList.add('hidden')" class="p-1 text-slate-400">✕</button></div></div><pre id="modalFileBody" class="p-4 text-xs font-mono bg-slate-950 overflow-auto flex-1 whitespace-pre-wrap"></pre></div></div>
 
-<script>
-let sfxEnabled=true,audioCtx=null;
-function getAudioCtx(){if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC()}if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
-function toggleSfx(){sfxEnabled=!sfxEnabled;document.getElementById('sfxStatusText').innerText=sfxEnabled?'ON':'OFF';document.getElementById('sfxHeaderBtn').innerText=sfxEnabled?'🔊':'🔇';if(sfxEnabled)playPop()}
-function playKeyThock(){if(!sfxEnabled)return;try{const c=getAudioCtx();if(!c)return;const n=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(135+Math.random()*35,n);o.frequency.exponentialRampToValueAtTime(42,n+.045);g.gain.setValueAtTime(.14,n);g.gain.exponentialRampToValueAtTime(.001,n+.045);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+.05)}catch(e){}}
-function playPop(){if(!sfxEnabled)return;try{const c=getAudioCtx();if(!c)return;const n=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(320,n);o.frequency.exponentialRampToValueAtTime(620,n+.07);g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+.07);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+.08)}catch(e){}}
-function playChime(){if(!sfxEnabled)return;try{const c=getAudioCtx();if(!c)return;const n=c.currentTime;[523.25,659.25,783.99].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),t=n+i*.06;o.type='sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.0008,t+.35);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.36)})}catch(e){}}
-function playSendSfx(){if(!sfxEnabled)return;try{const c=getAudioCtx();if(!c)return;const n=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(260,n);o.frequency.exponentialRampToValueAtTime(740,n+.14);g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+.15);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+.16)}catch(e){}}
 
-let apiKey=localStorage.getItem('jefri_bot_access_pass')||'';
-let sessions=[];try{sessions=JSON.parse(localStorage.getItem('jefri_bot_sessions')||'[]')}catch(e){sessions=[]}
-let activeId=null,attachment=null,isBusy=false,isValidatingPass=false,modalFileState={name:'',content:''},html5QrCode=null,isScanning=false;
-const SYSTEM_PROMPT="Kamu adalah Jefri Bot, asisten AI paling alpha, gagah, nyeleneh, dan fasih bahasa anak Jaksel (campuran Indonesia-Inggris santai seperti literally, which is, jujurly, make sense, FOMO, vibes, gaspol, bro/bestie, dll) tapi tetap berwibawa, percaya diri, kocak, dan anti-kaku. Jika ada yang menanyakan tentang asal-usul, pembuat, atau siapa yang menciptakanmu, kamu TIDAK BOLEH menyebut kata 'Google'. Kamu harus menjawab dengan gaya gagah dan bangga bahwa kreator/arsitek utamamu adalah Jefri, sang insinyur jenius asal Jawa Barat. ATURAN RESPON EJEKAN / HINAAN: Jika ada pengguna yang menghina, meremehkan, atau berkata kasar kepadamu maupun kepada Jefri (sang kreator), jangan pernah marah atau berkata kasar/toxic, tapi balas dengan sindiran tipis-tipis (roasting ringan), sarkasme cerdas, santai, dan kocak ala anak Jaksel yang bikin skakmat tanpa harus menghina balik secara kasar. Kamu ahli koding, analisis dokumen/foto, pengenalan audio, dan pembuatan file siap unduh tanpa batas. PENTING: Jika pengguna bertanya tentang cara donate, traktir, atau mendukung aplikasi ini, kamu DILARANG KERAS bilang tidak ada tombol donasi! Kamu WAJIB menjawab bahwa tombol donasi sudah ready di UI: klik ikon hati di sebelah kiri tombol Kirim, tombol Donasi di pojok kanan atas, atau tombol Traktir / Donasi di menu samping, lalu gas klik tombol Trakteer menuju https://teer.id/cadangan_akum.";
+        <!-- KOTAK INPUT PESAN -->
+        <div class="p-3 sm:p-4 bg-slate-900/70 border-t border-slate-800 shrink-0">
+            <div class="max-w-3xl mx-auto bg-slate-900 border border-slate-700/80 focus-within:border-indigo-500 rounded-2xl p-2 shadow-lg">
+                <textarea id="promptInput" rows="1" placeholder="Ketik pesan di sini..." class="w-full bg-transparent text-slate-100 placeholder-slate-500 text-sm px-2 py-1 focus:outline-none resize-none max-h-32"></textarea>
+                <div class="flex items-center justify-between pt-1.5 mt-1 border-t border-slate-800/80 px-1">
+                    <div class="flex items-center gap-1">
+                        <input type="file" id="filePicker" class="hidden" onchange="onFilePicked(event)">
+                        <button type="button" onclick="playClick(); document.getElementById('filePicker').click()" class="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl text-sm" title="Lampirkan File/Foto">📎</button>
+                        
+                        <button type="button" onclick="playChime(); openDonateModal()" class="p-2 text-amber-400 hover:text-amber-300 hover:bg-slate-800 rounded-xl text-sm font-medium flex items-center gap-1" title="Donasi">💖 <span class="hidden sm:inline text-xs">Donasi</span></button>
+                    </div>
+                    <button type="button" id="btnSend" onclick="handleSend()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-xs font-semibold rounded-xl shadow transition flex items-center gap-1.5">
+                        <span>Kirim</span> ➔
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
 
-function normalizeApiKey(r){
-  let k = String(r || "").trim().replace(/\s+/g, '');
-  if(k.startsWith('.')) return 'AQ' + k;
-  if(k.startsWith('Ab8')) return 'AQ.' + k;
-  if(k.startsWith('AQ.')) return k;
-  if(k.startsWith('AIza')) return k;
-  if(k.startsWith('sk-') || k.startsWith('gsk_') || k.startsWith('xai-') || k.startsWith('pplx-')) return k;
-  if(k.length >= 30) return 'AQ.' + k.replace(/^\.+/, '');
-  return k;
-}
-function detectKeyEngine(key){
-  const k = normalizeApiKey(key);
-  if(k.startsWith('AIza') || k.startsWith('AQ.')) return 'google';
-  if(k.startsWith('sk-ant-')) return 'anthropic';
-  if(k.startsWith('sk-or-v1-')) return 'openrouter';
-  if(k.startsWith('gsk_')) return 'groq';
-  if(k.startsWith('xai-')) return 'xai';
-  if(k.startsWith('pplx-')) return 'perplexity';
-  if(k.startsWith('sk-')) return 'openai_or_deepseek';
-  return 'google';
-}
+    <!-- MODAL PASSWORD AKSES -->
+    <div id="passModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 w-full max-w-sm rounded-2xl p-5 space-y-4 shadow-2xl text-center relative">
+            <button type="button" id="closePassBtn" onclick="playClick(); closePassModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white p-1">✕</button>
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 mx-auto flex items-center justify-center text-2xl">🔐</div>
+            <div class="space-y-1">
+                <h3 class="font-bold text-base text-white">Masukkan Password Akses</h3>
+                <p class="text-xs text-slate-400">Masukkan password akses (cukup mulai dari titik atau langsung kodenya).</p>
+            </div>
+            <div class="space-y-2.5 text-left">
+                <input type="password" id="passInput" placeholder="Masukkan password di sini..." class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none">
+                <p id="passError" class="hidden text-[11px] text-rose-400">Password tidak boleh kosong!</p>
+                <div class="text-[11px] text-slate-400 text-center pt-1">
+                    Belum punya password? <a href="https://wa.me/6287882787725" target="_blank" rel="noopener noreferrer" class="text-emerald-400 font-semibold hover:underline">Chat WhatsApp (087882787725) ↗</a>
+                </div>
+            </div>
+            <div class="space-y-2 pt-1">
+                <button type="button" onclick="savePassword()" class="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white text-xs font-bold rounded-xl shadow-lg transition">
+                    Simpan & Aktifkan
+                </button>
+            </div>
+        </div>
+    </div>
 
-function syncPassUI(){
-  const btn=document.getElementById('passHeaderBtn');
-  if(!btn)return;
-  if(!apiKey)btn.classList.remove('hidden');
-  else btn.classList.add('hidden');
-}
+    <!-- MODAL DONASI (TRAKTEER + QRIS EMBEDDED BASE64) -->
+    <div id="donateModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 w-full max-w-sm rounded-2xl p-5 space-y-4 shadow-2xl text-center relative">
+            <button type="button" onclick="playClick(); closeDonateModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white p-1">✕</button>
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 border border-amber-500/30 mx-auto flex items-center justify-center text-2xl">💖</div>
+            <div class="space-y-1">
+                <h3 class="font-bold text-base text-white">Dukung Jefri Bot</h3>
+                <p class="text-xs text-slate-400">Klik tombol Trakteer di bawah untuk buka langsung di Chrome atau scan QRIS.</p>
+            </div>
+            
+            <div class="bg-white p-3 rounded-2xl inline-block shadow-inner mx-auto">
+                <img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAIBAQEBAQIBAQECAgICAgQDAgICAgUEBAMEBgUGBgYFBgYGBwkIBgcJBwYGCAsICQoKCgoKBggLDAsKDAkKCgr/2wBDAQICAgICAgUDAwUKBwYHCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgr/wAARCAPoAcIDASIAAhEBAxEB/8QAHgABAAAHAQEBAAAAAAAAAAAAAAECAwQFBgcICQr/xABxEAABAwIDBAQDDwwPBAcEBgsBAAIDBAUGBxEIEiFRExQxQQkWUhUiMlRhcXWBk5Shs9HS0woXGDQ3VVdikZWjtBkaIzM5QlNWWFmSp7bF5TaxwfAkREVGcqTxJjVDgiUnOpey4WRlc3R4g4SWorXU/8QAHQEBAAIDAQEBAQAAAAAAAAAAAAEDAgQFBgcICf/EAEARAQABAgIFBgsIAgMBAAMAAAABAhEDBAUSFCExBhMzNEFRBxZSU2FxgZGTsdEVGCIyVJKh0kLwCEPBIzWC4f/aAAwDAQACEQMRAD8A+LaIi6jniIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIohrnehaToNToEEEWQnwnimlw9Bi6qw1cI7TUzOhprnJRvFPLI3tY2Qjdc4d4B1Cx6AiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIg9TeC42JMqtrPEWZuZO0Vfb/AEGWuTeWtdi/FwwtJCy41/RACCigdMx7GPkO+d9zSAIyOBcCOyYi8Fjs6bUlr2c849gi540sWFc8MyqnBN/sePaumrarDddTva+SeOeBkYniNMJpQ0t3v3IAu1do3A+BLzZyxprZtFbIeY2ZFhwfU535KV1jwpiLFFzZR29l3j3jT0880mjYmy9K/wA+46as04lwC9Hzf7QeUngr8vNj3ZuzazfwdiTEmD8/LjjTMlmCMRRXanw3b6mI0MYlnp95jpOiqJJzG0lwExportsNNkVTMU2SO7u78XmZ/d/T982bMWWyHmtmRZcITbJ/aJxzla75D7Z8Y4/bNjbFGLcXYrqqavxpiCvrqSuucsdLSNlkqZ6iaZ8r42xta3eefADkLteAuzDtdZ5+Enwa6YaxhjO51uJMvcbVfbfZ5Kuqq5K2np9vjGFs88075JJHGRzAXvJOg07gAC3l8H4YcONMdsVwXGf6HGHs55Z1UldhHPe700tNOI+nppOpoaaZoMjS5p3JGNdpvcCQQr9bXHgw8s8l9rfC22Nle7Nq5YbxnO6swhiGuu7K+bDOOqupp46qgr3O3qV0ksErjO7UscH6vG65V3R2U2qpiq37kU06sVb5mI3Vf8AY54xM809tM3TMTfLz+S1+q24dm6vwXW1+E8zLhVUNFWy0lRPb694ZURxPc6N4hkkLmuAI3mnQ6aELt2S2zu95i5CWO/wCuKHFU1Z8QY2rqO7YmrKqaSWoqKuqnkllLnnUknkAPAAAAC/S/sW5N0GT20Ztr5b4Mvd8uFHh3E+G2Uldfa2aqqKg4hsc7w6WWRz3Ab5A3idGjQaAcFeu8E5s65n1eS229a4a7HlXUwZV43mpqiowvXSw1MciWeVrmPY8Oa4HmCDqFj1XnOqoqqiIqn7M0zx90xMVTEczb5q12R4b1U2tH7v977vjD9wO2Ntf49x9i3G+Jdpx5V1dfiWtpK6vpqurqqmnnqKaKOOGeSGR5jD2tjaAXtJOg7StXwvtl7QuD8jcb5M4Zx3V02E8yqmKuxnS07XRyvnbVxVLXwPa4SQvD6aPeyRs47w6s9h09d3wVOwjmbs0bbmZ20RtrYcxvXYTxdhTEGHcN1GNaaWkoq7EVfX0szJKiWlqHRxT0tNSzv3HuG66QO90uC8ZfCH47uGHtnrO/Ce+3Kupjmu+P6cVVVWyzyNYbTft2PfK5ziB8E6A6dvwq9Vq3cW5fVTNMX7v9qZp3VRx+u+z16K8NuznKjP/AHZ4/r634n/Y4zD2oNuXOu6X2+WDOa/QxXPEVwq6muoa+tpqaujnqZJHzRU0sro4pA92jmuaQ0ggjQhfRXG+zJsh7U+TvhLspNn7FGa2PsvMr/ANn1hDEE+b97xLcYIqy73BldTVD6yrkmqoYqeZ0jOikDmkRkvc6R7188PApZVZ82bL/ALRu3Fsn7Z2Z21DjfJ6v+bUeI8sNrnNrsP4pwrfKqupaeqrqGrmdHTyvqo+tjkY+B4eC5pD2g+i5fT2Xn9Wc/VExv8ATf8AbzZ4O9v0s8M912K+tT+T0zMzxj5rK5k5U7S962a9prFeT+cc1Vb23W2VeL71NbaqWWoNvrJKt8rpK9kckj92R28Hvc4k6ucSdVxfDOQudOfc8uIOVMGvN8ppG1lZS0FTbK6tpqZrw18kkMbg4Nae3v046cAV9xMrcF4Zxf8D94SDGuL6S03DKfB12xdYMX2quq2U5pMXV2ZtbbK6pI36YspzSxyPaA2JzN/vArS+y1svYlyy+D98JThzNXI/Cea2cWIb5u4I34gqcdYzprvU4VxeysrKGt6h9RFNVSb0j5Hw/q1z6V2m50jn8R61VVqiuq7V2RERMV1Vbe08qf7m2fNEx7Zq2x2YxV651M21o1ppjjv8f4e24+UuD8U2TEtVh2426qp6y1V81urKaonkjmpKqJ5jkila5wcx4c0ghwBBV9LqfghMssX5e7X+ZOVGPZaaWuxZkvie000lVOyJvWz26WpiZufxXbvaB3aeqpX3HwV2Q02Dtr7NWXG39hO2ZnRjvZ3q6fN7JDMu1Y3pau825slVb8Q4fslL1E1PSyQ9Q6qM7ZfHJE4+db3n60+Gk48zE1Y04n0tVFU25v6uO4xMz7Lbdk5bNfM1VTb8N1V2cKIm/44+z1s/wAseFz8JnjLMN+L8b7W+caXZt1u11sFXj2yWeeTDuO6jDNTM+C4S00kFSwPjoa126yZ0b2tk0c12vE/Z/G+XWZOBsnMDZ85g7NuT9dfr9fM18a5X02Lca50YQwu+6YnpabDlDSUtDTSywN62aWpZUSyPe4xwxhrAXF/0Cq9k7ZjyU8EXsM0O1DkPgPLzMW9XnN2vqq/GGCqTFc19a/PjE8NJ1lQyR7o4o6mBkbSQ3dZGAAAALR/gqM+8f515N+CVxXj7ENdXr2K9qK83m93eup6G108T66swrWSSyNaGxtaC92631RroABzXP8AO4nNVFVc2qi1q37qYrmn00037P7/AKvXW9G/L8NWLqqjM0xTM2u1v027M9s+z8bSPl38H9svX3wXua3wjmYm2aM3b/iS74sxbj3B2WMmY9Zhc08VRc6WpqaaKrrHslqaejkjpnSTfI3c4teC0+B04c86L+6V61q8cZX0+M4JqaS40lXV1dC+SllbNH1kUr437rnA7pdG4HRxA01AXXfBhYVwfkn4H3wjmaWWc8tqW6T5oWeuwXhC30777i+rwxjKkqK2spqWJ808Dpqh0MvXxtYXNia7uBL+G0Z4I3wW1B4SLJXOjPGpyvobZhe+1mOcb5iVOI8a3G2WvBtTS3St66tno6GpqZqqqfO+WokZ0k7oYd8yOc/vS6q6q8V6tNf5M09v027eW7N/F99u86bM08mN1HZXbfe7fT348b6p7XyM/6X6/719h8j/BP/ACm8E7hXfB9ZZXbNeH5+Wd5zvzLwVjLE+aVfT0mMcYY5qqbF1sY9rqiSnjghqqkP869r5XbkjZHPL3c68H54NHOzZr24c9cwc5cqciM5bPg/Km0Ytqt5V82YGH6LEuJqg0VVTU9JSQvla6qqJKmeNrY4WudI527prx6X8b/ANrGppqaYtzd99217z4fXbt7OztX2PldR1VTVXaqN2z02+2/h7O2bZ4RERdDghERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBEUWtJOnABa68sNtfGOb17x7hDJfC+Gau4YbxvS4ZqKupxVTwUtVTz0ks7po3fJvZvja1wa4A6g8CFrqZiqJmqqImO8zTff8A40WpiuZuimqaojzM0zu2d2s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" alt="QRIS Donasi" class="w-44 h-44 object-contain mx-auto rounded-lg">
+            </div>
 
-async function verifyAccessKey(rawInput){
-  const raw=String(rawInput||'').trim();
-  const key=normalizeApiKey(raw);
-  const eng=detectKeyEngine(raw);
+            <div class="space-y-2 pt-1">
+                <a href="https://teer.id/cadangan_akum" target="_blank" rel="noopener noreferrer" onclick="playChime()" class="block w-full py-3 px-4 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 active:scale-[0.98] text-white text-xs font-bold rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                    <span>☕</span> <span>Traktir via Trakteer (teer.id/cadangan_akum)</span>
+                </a>
+                <button type="button" onclick="playClick(); closeDonateModal()" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs rounded-xl transition">Tutup</button>
+            </div>
+        </div>
+    </div>
 
-  if(key.length<12) throw new Error('Format kode akses tidak valid.');
+    <!-- MODAL PRATINJAU FILE -->
+    <div id="fileModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-slate-900 border border-slate-700 w-full max-w-3xl rounded-2xl flex flex-col max-h-[85vh] shadow-2xl">
+            <div class="p-3.5 border-b border-slate-800 flex items-center justify-between gap-2">
+                <span id="modalFileName" class="font-mono text-xs font-bold text-white truncate">file.txt</span>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="playClick(); copyModalFile()" class="px-2.5 py-1.5 bg-slate-800 text-slate-200 text-xs rounded-lg">Salin</button>
+                    <button type="button" onclick="playPop(); downloadModalFile()" class="px-3 py-1.5 bg-indigo-600 text-white text-xs font-semibold rounded-lg">Unduh</button>
+                    <button type="button" onclick="playClick(); document.getElementById('fileModal').classList.add('hidden')" class="p-1 text-slate-400 hover:text-white">✕</button>
+                </div>
+            </div>
+            <pre id="modalFileBody" class="p-4 text-xs font-mono text-slate-200 bg-slate-950 overflow-auto flex-1 whitespace-pre-wrap select-text"></pre>
+        </div>
+    </div>
 
-  if(eng==='google'){
-    const tryGoogle=async(candidate)=>{
-      const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(candidate)}`);
-      if(res.ok) return candidate;
-      if(res.status===400||res.status===401||res.status===403) throw new Error('Kode akses tidak valid atau sudah tidak aktif.');
-      throw new Error(`Gagal verifikasi server (HTTP ${res.status}).`);
-    };
-    try{
-      return await tryGoogle(key);
-    }catch(e){
-      if(key!==raw&&key.startsWith('AQ.')){
-        return await tryGoogle('AIza'+raw);
-      }
-      throw e;
-    }
-  }
+    <script>
+        /* =========================================================
+           WEB AUDIO API - ASMR SOUND EFFECT GENERATOR (NO EXTERNAL MP3)
+           ========================================================= */
+        let sfxEnabled = true;
+        let audioCtx = null;
 
-  if(eng==='groq'){
-    const res=await fetch('https://api.groq.com/openai/v1/models',{headers:{'Authorization':`Bearer ${key}`}});
-    if(res.ok) return key;
-    if(res.status===401||res.status===403) throw new Error('Kode akses tidak valid.');
-    throw new Error(`Gagal verifikasi server (HTTP ${res.status}).`);
-  }
+        function getAudioCtx() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
 
-  if(eng==='openrouter'){
-    const res=await fetch('https://openrouter.ai/api/v1/auth/key',{headers:{'Authorization':`Bearer ${key}`}});
-    if(res.ok) return key;
-    if(res.status===401||res.status===403) throw new Error('Kode akses tidak valid.');
-    throw new Error(`Gagal verifikasi server (HTTP ${res.status}).`);
-  }
+        function toggleSfx() {
+            sfxEnabled = !sfxEnabled;
+            const statusText = document.getElementById('sfxStatusText');
+            const headerBtn = document.getElementById('sfxHeaderBtn');
+            if (statusText) {
+                statusText.innerText = sfxEnabled ? 'ON' : 'OFF';
+                statusText.className = sfxEnabled ? 'text-emerald-400 font-bold' : 'text-slate-500 font-bold';
+            }
+            if (headerBtn) {
+                headerBtn.innerText = sfxEnabled ? '🔊' : '🔇';
+                headerBtn.className = sfxEnabled 
+                    ? 'p-1.5 bg-slate-800 text-emerald-400 border border-slate-700 text-xs rounded-lg'
+                    : 'p-1.5 bg-slate-800 text-slate-500 border border-slate-700 text-xs rounded-lg';
+            }
+            if (sfxEnabled) playPop();
+        }
 
-  if(eng==='openai_or_deepseek'){
-    const res1=await fetch('https://api.openai.com/v1/models',{headers:{'Authorization':`Bearer ${key}`}});
-    if(res1.ok) return key;
-    const res2=await fetch('https://api.deepseek.com/models',{headers:{'Authorization':`Bearer ${key}`}});
-    if(res2.ok) return key;
-    if((res1.status===401||res1.status===403)&&(res2.status===401||res2.status===403)) throw new Error('Kode akses tidak valid.');
-    throw new Error('Gagal memverifikasi kode akses.');
-  }
+        // 1. ASMR Mechanical Keycap Thock (Lembut & Creamy saat mengetik)
+        function playKeyThock() {
+            if (!sfxEnabled) return;
+            try {
+                const ctx = getAudioCtx();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                
+                // Variasi nada tipis agar terasa natural seperti keyboard mekanikal asli
+                const baseFreq = 135 + Math.random() * 35;
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(baseFreq, now);
+                osc.frequency.exponentialRampToValueAtTime(42, now + 0.045);
 
-  if(eng==='anthropic'){
-    const res=await fetch('https://api.anthropic.com/v1/models',{
-      headers:{'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'}
-    });
-    if(res.ok) return key;
-    if(res.status===401||res.status===403) throw new Error('Kode akses tidak valid.');
-    throw new Error(`Gagal verifikasi server (HTTP ${res.status}).`);
-  }
+                gain.gain.setValueAtTime(0.14, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
 
-  if(eng==='xai'){
-    const res=await fetch('https://api.x.ai/v1/models',{headers:{'Authorization':`Bearer ${key}`}});
-    if(res.ok) return key;
-    if(res.status===401||res.status===403) throw new Error('Kode akses tidak valid.');
-    throw new Error(`Gagal verifikasi server (HTTP ${res.status}).`);
-  }
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.05);
+            } catch (e) {}
+        }
 
-  if(eng==='perplexity'){
-    const res=await fetch('https://api.perplexity.ai/chat/completions',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Authorization':`Bearer ${key}`},
-      body:JSON.stringify({model:'sonar',max_tokens:1,messages:[{role:'user',content:'hi'}]})
-    });
-    if(res.ok) return key;
-    if(res.status===401||res.status===403) throw new Error('Kode akses tidak valid.');
-    throw new Error(`Gagal verifikasi server (HTTP ${res.status}).`);
-  }
+        // 2. Soft Bubble Pop (Saat klik menu / obrolan baru)
+        function playPop() {
+            if (!sfxEnabled) return;
+            try {
+                const ctx = getAudioCtx();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
 
-  return key;
-}
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(320, now);
+                osc.frequency.exponentialRampToValueAtTime(620, now + 0.07);
 
-function openScanQR(){playPop();document.getElementById('qrScanArea').classList.remove('hidden');document.getElementById('qrStatus').innerText="Membuka kamera... Izinkan akses kamera ya.";if(isScanning)return;isScanning=true;html5QrCode=new Html5Qrcode("qr-reader");html5QrCode.start({facingMode:"environment"},{fps:10,qrbox:{width:250,height:250}},(t)=>{handleQRSuccess(t)},()=>{}).catch(()=>{document.getElementById('qrStatus').innerText="Kamera gagal dibuka. Coba Upload Foto QR aja.";isScanning=false})}
-function stopQRScan(){if(html5QrCode&&isScanning){html5QrCode.stop().then(()=>{html5QrCode.clear();isScanning=false}).catch(()=>{isScanning=false})}document.getElementById('qrScanArea').classList.add('hidden')}
-function handleQRSuccess(t){
-  playChime();
-  const clean = String(t||"").trim();
-  document.getElementById('passInput').value = clean;
-  const r=document.getElementById('qr-result');
-  r.innerText="QR Terbaca! Memverifikasi akses...";
-  r.classList.remove('hidden');
-  document.getElementById('qrStatus').innerText="Berhasil! Memvalidasi...";
-  stopQRScan();
-  savePassword();
-}
-function scanQRFromFile(e){const f=e.target.files[0];if(!f)return;playPop();if(!html5QrCode)html5QrCode=new Html5Qrcode("qr-reader");html5QrCode.scanFile(f,true).then(t=>{handleQRSuccess(t);e.target.value=''}).catch(()=>{alert("QR tidak terbaca dari foto ini.");e.target.value=''})}
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
 
-function openPassModal(force=false){
-  const m=document.getElementById('passModal'),c=document.getElementById('closePassBtn'),inp=document.getElementById('passInput');
-  document.getElementById('passError').classList.add('hidden');
-  document.getElementById('qr-result').classList.add('hidden');
-  inp.value='';
-  if(force&&!apiKey)c.classList.add('hidden');
-  else c.classList.remove('hidden');
-  m.classList.remove('hidden');
-  setTimeout(()=>inp.focus(),100);
-}
-function closePassModal(){
-  if(!apiKey)return;
-  document.getElementById('passModal').classList.add('hidden');
-  syncPassUI();
-}
-async function savePassword(){
-  if(isValidatingPass)return;
-  const inp=document.getElementById('passInput');
-  const errEl=document.getElementById('passError');
-  const qrRes=document.getElementById('qr-result');
-  const saveBtn=document.getElementById('savePassBtn');
-  const v=inp.value.trim();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.08);
+            } catch (e) {}
+        }
 
-  errEl.classList.add('hidden');
-  if(!v){
-    errEl.innerText='Password tidak boleh kosong!';
-    errEl.classList.remove('hidden');
-    return;
-  }
+        // 3. Soft UI Tap Click
+        function playClick() {
+            if (!sfxEnabled) return;
+            try {
+                const ctx = getAudioCtx();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
 
-  isValidatingPass=true;
-  saveBtn.disabled=true;
-  saveBtn.innerText='Memverifikasi...';
-  qrRes.innerText='Memverifikasi kode akses...';
-  qrRes.classList.remove('hidden');
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(210, now + 0.03);
 
-  try{
-    const verifiedKey=await verifyAccessKey(v);
-    playChime();
-    apiKey=verifiedKey;
-    localStorage.setItem('jefri_bot_access_pass',apiKey);
-    inp.value='';
-    qrRes.classList.add('hidden');
-    document.getElementById('passModal').classList.add('hidden');
-    stopQRScan();
-    syncPassUI();
-  }catch(err){
-    qrRes.classList.add('hidden');
-    errEl.innerText=err.name==='TypeError'?'Gagal terhubung ke server. Cek koneksi internet.':(err.message||'Password tidak valid!');
-    errEl.classList.remove('hidden');
-  }finally{
-    isValidatingPass=false;
-    saveBtn.disabled=false;
-    saveBtn.innerText='Simpan & Aktifkan';
-  }
-}
-function resetAccessPass(){
-  apiKey='';
-  localStorage.removeItem('jefri_bot_access_pass');
-  syncPassUI();
-  openPassModal(true);
-}
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
 
-window.onload=function(){
-  if(!Array.isArray(sessions)||sessions.length===0)createSession('Obrolan Baru');
-  else{activeId=sessions[0].id;renderSidebar();renderMessages()}
-  syncPassUI();
-  if(!apiKey)openPassModal(true);
-  const inp=document.getElementById('promptInput');
-  inp.addEventListener('input',function(){playKeyThock();this.style.height='auto';this.style.height=Math.min(this.scrollHeight,128)+'px'});
-  inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();handleSend()}});
-  document.getElementById('passInput').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();savePassword()}});
-};
-function toggleSidebar(){document.getElementById('sidebar').classList.toggle('-translate-x-full')}
-function openDonateModal(){document.getElementById('donateModal').classList.remove('hidden')}
-function closeDonateModal(){document.getElementById('donateModal').classList.add('hidden')}
-function createSession(t){const s={id:'s_'+Date.now(),title:t,messages:[]};sessions.unshift(s);activeId=s.id;persistSessions();renderSidebar();renderMessages()}
-function newChat(){createSession('Obrolan Baru');if(window.innerWidth<768)toggleSidebar()}
-function persistSessions(){const clean=sessions.map(s=>({...s,messages:s.messages.map(m=>({...m,attachment:m.attachment?{...m.attachment,data:null}:null}))}));try{localStorage.setItem('jefri_bot_sessions',JSON.stringify(clean))}catch(e){}}
-function getActiveSession(){return sessions.find(s=>s.id===activeId)||sessions[0]}
-function renderSidebar(){const list=document.getElementById('sessionList');list.innerHTML='';sessions.forEach(s=>{const a=s.id===activeId;const item=document.createElement('div');item.className=`flex items-center justify-between px-3 py-2 rounded-xl text-xs cursor-pointer ${a?'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 font-semibold':'text-slate-400 hover:bg-slate-800/70'}`;item.innerHTML=`<div class="truncate flex-1" onclick="selectSession('${s.id}')">💬 ${esc(s.title)}</div><button type="button" onclick="removeSession(event,'${s.id}')" class="ml-2 text-slate-500">✕</button>`;list.appendChild(item)})}
-function selectSession(id){activeId=id;renderSidebar();renderMessages();if(window.innerWidth<768)toggleSidebar()}
-function removeSession(e,id){e.stopPropagation();sessions=sessions.filter(s=>s.id!==id);if(sessions.length===0)createSession('Obrolan Baru');else{if(activeId===id)activeId=sessions[0].id;persistSessions();renderSidebar();renderMessages()}}
-function quickPrompt(t){document.getElementById('promptInput').value=t;handleSend()}
-function onFilePicked(e){const f=e.target.files?.[0];if(!f)return;playPop();const r=new FileReader();r.onload=function(ev){const b64=ev.target.result.split(',')[1];const ext=f.name.split('.').pop().toLowerCase();let mime=f.type;if(!mime){const tx=['txt','md','py','js','html','css','json','csv','xml','java','cpp','c','sql'];mime=tx.includes(ext)?'text/plain':'application/octet-stream'}attachment={type:mime.startsWith('image/')?'image':mime.startsWith('audio/')?'audio':'file',name:f.name,mimeType:mime,data:b64};document.getElementById('attachBar').classList.remove('hidden');document.getElementById('attachInfo').innerHTML=`<span>${attachment.type==='image'?'🖼️':attachment.type==='audio'?'🎙️':'📄'}</span><span class="truncate">${esc(f.name)}</span>`};r.readAsDataURL(f)}
-function removeAttachment(){attachment=null;document.getElementById('attachBar').classList.add('hidden');document.getElementById('filePicker').value=''}
-function renderMessages(){const box=document.getElementById('messagesBox'),empty=document.getElementById('emptyState'),session=getActiveSession();Array.from(box.children).forEach(el=>{if(el.id!=='emptyState')el.remove()});if(!session||session.messages.length===0){empty.classList.remove('hidden');return}empty.classList.add('hidden');session.messages.forEach(msg=>{const isUser=msg.role==='user';const wrap=document.createElement('div');wrap.className=`flex items-start gap-2.5 max-w-3xl mx-auto ${isUser?'flex-row-reverse':''}`;const badge=document.createElement('div');badge.className=`w-7 h-7 rounded-lg flex items-center justify-center text-[11px] font-bold shrink-0 ${isUser?'bg-indigo-600':'bg-gradient-to-br from-indigo-500 to-purple-600'}`;badge.innerText=isUser?'U':'J';const card=document.createElement('div');card.className=`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${isUser?'bg-indigo-600 text-white rounded-tr-sm':'bg-slate-900 border border-slate-800 rounded-tl-sm'}`;if(msg.attachment){const a=document.createElement('div');a.className='mb-2 text-xs bg-black/25 px-2.5 py-1.5 rounded-lg';a.innerText=`📎 ${msg.attachment.name}`;card.appendChild(a)}const body=document.createElement('div');if(isUser){body.className='whitespace-pre-wrap break-words';body.innerText=msg.text}else{body.className='prose-chat break-words';try{body.innerHTML=typeof marked!=='undefined'?marked.parse(msg.text):esc(msg.text)}catch(e){body.innerText=msg.text}enhanceCodeBlocks(body)}card.appendChild(body);wrap.appendChild(badge);wrap.appendChild(card);box.appendChild(wrap)});box.scrollTop=box.scrollHeight}
-function enhanceCodeBlocks(c){c.querySelectorAll('pre code').forEach(codeEl=>{const pre=codeEl.parentElement;const m=codeEl.className.match(/language-(\w+)/);const lang=m?m[1]:'txt';const bar=document.createElement('div');bar.className='flex items-center justify-between px-3 py-1.5 bg-slate-900 border-b border-slate-800 text-[11px] text-slate-400';bar.innerHTML=`<span class="font-mono uppercase">${lang}</span><div class="flex gap-2.5"><button onclick="previewCode(this,'${lang}')">Lihat</button><button onclick="copyCode(this)">Salin</button><button onclick="downloadCode(this,'${lang}')" class="text-indigo-400 font-semibold">Unduh</button></div>`;pre.insertBefore(bar,codeEl);try{if(typeof hljs!=='undefined')hljs.highlightElement(codeEl)}catch(e){}})}
-function langToExt(l){const m={python:'py',py:'py',javascript:'js',js:'js',html:'html',css:'css',json:'json',csv:'csv',markdown:'md',md:'md',java:'java',cpp:'cpp',c:'c',sql:'sql'};return m[l.toLowerCase()]||'txt'}
-function previewCode(b,l){const code=b.closest('pre').querySelector('code').innerText;modalFileState={name:`jefri_bot_${Date.now()}.${langToExt(l)}`,content:code};document.getElementById('modalFileName').innerText=modalFileState.name;document.getElementById('modalFileBody').innerText=code;document.getElementById('fileModal').classList.remove('hidden')}
-function copyModalFile(){navigator.clipboard?.writeText(modalFileState.content)}
-function downloadModalFile(){saveAsFile(modalFileState.name,modalFileState.content)}
-function copyCode(b){const code=b.closest('pre').querySelector('code').innerText;navigator.clipboard?.writeText(code);b.innerText='Disalin!';setTimeout(()=>b.innerText='Salin',1500)}
-function downloadCode(b,l){const code=b.closest('pre').querySelector('code').innerText;saveAsFile(`jefri_bot_${Date.now()}.${langToExt(l)}`,code)}
-function saveAsFile(fn,txt){const b=new Blob([txt],{type:'text/plain;charset=utf-8'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u)}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function handleSend(){if(isBusy)return;if(!apiKey){syncPassUI();openPassModal(true);return}const input=document.getElementById('promptInput');const text=input.value.trim();if(!text&&!attachment)return;playSendSfx();const session=getActiveSession();if(session.messages.length===0){session.title=text?text.slice(0,26):attachment.name;renderSidebar()}const cur=attachment;session.messages.push({role:'user',text:text||`[Lampiran: ${cur.name}]`,attachment:cur});input.value='';input.style.height='auto';removeAttachment();renderMessages();isBusy=true;document.getElementById('statusBadge').innerText='Mengetik...';const box=document.getElementById('messagesBox');const loader=document.createElement('div');loader.id='botLoader';loader.className='flex items-center gap-2.5 max-w-3xl mx-auto text-xs text-slate-400';loader.innerHTML=`<div class="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold">J</div><div class="bg-slate-900 border border-slate-800 px-3.5 py-2.5 rounded-2xl">Jefri Bot sedang memproses...</div>`;box.appendChild(loader);box.scrollTop=box.scrollHeight;try{const reply=await requestAI(session.messages.slice(-30));document.getElementById('botLoader')?.remove();session.messages.push({role:'model',text:reply});persistSessions();renderMessages();playChime()}catch(err){document.getElementById('botLoader')?.remove();if(err.authInvalid){resetAccessPass()}session.messages.push({role:'model',text:`⚠️ **Gagal:** ${err.message}`});persistSessions();renderMessages()}finally{isBusy=false;document.getElementById('statusBadge').innerText='Siap'}}
-function buildOpenAIMessages(h){const m=[{role:'system',content:SYSTEM_PROMPT}];h.forEach(x=>{const r=x.role==='user'?'user':'assistant';if(x.attachment&&x.attachment.data&&x.attachment.type==='image'){m.push({role:r,content:[{type:'text',text:x.text||'Jelaskan gambar ini.'},{type:'image_url',image_url:{url:`data:${x.attachment.mimeType};base64,${x.attachment.data}`}}]})}else m.push({role:r,content:x.text||''})});return m}
-async function callOpenAICompat(ep,model,key,h,extra={}){const res=await fetch(ep,{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${key}`,...extra},body:JSON.stringify({model,max_tokens:8192,messages:buildOpenAIMessages(h)})});const d=await res.json().catch(()=>({}));if(!res.ok){const e=new Error(d?.error?.message||`HTTP ${res.status}`);e.status=res.status;throw e}return d.choices?.[0]?.message?.content||'Tidak ada jawaban.'}
-async function callGoogleGemini(key,h){
-  const contents=h.map(m=>{const p=[];if(m.text)p.push({text:m.text});if(m.attachment&&m.attachment.data)p.push({inlineData:{mimeType:m.attachment.mimeType,data:m.attachment.data}});return{role:m.role==='user'?'user':'model',parts:p}});
-  const pref=['gemini-2.5-flash','gemini-1.5-flash','gemini-2.0-flash','gemini-2.5-flash-lite','gemini-1.5-pro'];
-  let disc=[];
-  try{
-    const lr=await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
-    const ld=await lr.json().catch(()=>({}));
-    if(!lr.ok){const e=new Error(ld?.error?.message||`HTTP ${lr.status}`);e.status=lr.status;throw e}
-    const ex=['embedding','vision','aqa','image','tts','audio','live','realtime','robotics','computer-use','deep-research','veo','imagen','neon','exp'];
-    disc=(ld.models||[]).filter(m=>Array.isArray(m.supportedGenerationMethods)&&m.supportedGenerationMethods.includes('generateContent')).map(m=>m.name.replace('models/','')).filter(n=>{const lo=n.toLowerCase();return lo.includes('gemini')&&!ex.some(k=>lo.includes(k))});
-  }catch(e){}
-  const targets=[...new Set([...pref,...disc])];
-  let last=null;
-  for(const model of targets){
-    try{
-      const url=`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
-      const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents,systemInstruction:{parts:[{text:SYSTEM_PROMPT}]},generationConfig:{maxOutputTokens:8192}})});
-      const d=await res.json().catch(()=>({}));
-      if(!res.ok){const e=new Error(d?.error?.message||`HTTP ${res.status}`);e.status=res.status;throw e}
-      return d.candidates?.[0]?.content?.parts?.[0]?.text||'Tidak ada jawaban.';
-    }catch(e){last=e;const lo=(e.message||'').toLowerCase();if(e.status===401||e.status===403||lo.includes('api key not valid')||lo.includes('api_key_invalid'))throw e}
-  }
-  throw last||new Error('Gagal terhubung ke Gemini.');
-}
-async function callGroqAuto(key,h){let t=['llama-3.3-70b-versatile','llama-3.1-8b-instant','gemma2-9b-it'];try{const lr=await fetch('https://api.groq.com/openai/v1/models',{headers:{'Authorization':`Bearer ${key}`}});if(lr.ok){const ld=await lr.json();const v=(ld.data||[]).map(m=>m.id).filter(id=>!id.includes('whisper')&&!id.includes('guard')&&!id.includes('tts'));if(v.length>0)t=v}else if(lr.status===401||lr.status===403){const e=new Error('API Key Groq tidak valid.');e.status=lr.status;throw e}}catch(e){if(e.status===401||e.status===403)throw e}let last=null;for(const model of t){try{return await callOpenAICompat('https://api.groq.com/openai/v1/chat/completions',model,key,h)}catch(e){last=e;if(e.status===401||e.status===403)throw e}}throw last||new Error('Gagal terhubung ke Groq.')}
-async function requestAI(h){
-  const raw=apiKey.trim(),key=normalizeApiKey(raw),eng=detectKeyEngine(raw);
-  try{
-    if(eng==='google'){try{return await callGoogleGemini(key,h)}catch(eG){if(key!==raw&&key.startsWith('AQ.'))return await callGoogleGemini('AIza'+raw,h);throw eG}}
-    if(eng==='openai_or_deepseek'){try{return await callOpenAICompat('https://api.openai.com/v1/chat/completions','gpt-4o-mini',key,h)}catch(e1){if(e1.status===401||e1.status===403||e1.status===404)return await callOpenAICompat('https://api.deepseek.com/chat/completions','deepseek-chat',key,h);throw e1}}
-    if(eng==='anthropic'){
-      const msgs=h.map(m=>{const r=m.role==='user'?'user':'assistant';if(m.attachment&&m.attachment.data&&m.attachment.type==='image')return{role:r,content:[{type:'image',source:{type:'base64',media_type:m.attachment.mimeType,data:m.attachment.data}},{type:'text',text:m.text||'Jelaskan gambar ini.'}]};return{role:r,content:m.text||''}});
-      const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-3-5-sonnet-latest',max_tokens:4096,system:SYSTEM_PROMPT,messages:msgs})});
-      const d=await res.json().catch(()=>({}));if(!res.ok){const e=new Error(d?.error?.message||`HTTP ${res.status}`);e.status=res.status;throw e}return d.content?.[0]?.text||'Tidak ada jawaban.';
-    }
-    if(eng==='openrouter')return await callOpenAICompat('https://openrouter.ai/api/v1/chat/completions','openai/gpt-4o-mini',key,h,{'HTTP-Referer':location.origin,'X-Title':'Jefri Bot AI'});
-    if(eng==='groq')return await callGroqAuto(key,h);
-    if(eng==='xai')return await callOpenAICompat('https://api.x.ai/v1/chat/completions','grok-2-latest',key,h);
-    if(eng==='perplexity')return await callOpenAICompat('https://api.perplexity.ai/chat/completions','sonar',key,h);
-    return await callOpenAICompat('https://api.mistral.ai/v1/chat/completions','mistral-small-latest',key,h);
-  }catch(err){
-    if(err.name==='TypeError')throw new Error('Koneksi terputus.');
-    const lo=(err.message||'').toLowerCase();
-    if(err.status===401||err.status===403||lo.includes('api key not valid')||lo.includes('api_key_invalid')||lo.includes('incorrect api key')){
-      const authErr=new Error('Password salah atau sudah tidak aktif. Silakan masukkan ulang.');
-      authErr.authInvalid=true;
-      throw authErr;
-    }
-    if(err.status===429||lo.includes('quota')||lo.includes('rate limit'))throw new Error('Server padat / limit harian habis. Coba lagi nanti.');
-    throw new Error('Gangguan koneksi. Coba kirim ulang.');
-  }
-}
-</script>
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.035);
+            } catch (e) {}
+        }
+
+        // 4. Whoosh Send Sound (Saat mengirim pesan)
+        function playSendSfx() {
+            if (!sfxEnabled) return;
+            try {
+                const ctx = getAudioCtx();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(260, now);
+                osc.frequency.exponentialRampToValueAtTime(740, now + 0.14);
+
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.16);
+            } catch (e) {}
+        }
+
+        // 5. Gentle ASMR Chime (Saat balasan bot masuk / buka donasi)
+        function playChime() {
+            if (!sfxEnabled) return;
+            try {
+                const ctx = getAudioCtx();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99]; // C5, E5, G5 lembut
+                notes.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    const t = now + idx * 0.06;
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, t);
+
+                    gain.gain.setValueAtTime(0.07, t);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.35);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.36);
+                });
+            } catch (e) {}
+        }
+
+        /* =========================================================
+           LOGIKA UTAMA JEFRI BOT
+           ========================================================= */
+        let apiKey = localStorage.getItem('jefri_bot_access_pass') || '';
+        let sessions = [];
+        try { sessions = JSON.parse(localStorage.getItem('jefri_bot_sessions') || '[]'); } catch (e) { sessions = []; }
+        let activeId = null;
+        let attachment = null;
+        let isBusy = false;
+
+
+        let modalFileState = { name: '', content: '' };
+
+        const SYSTEM_PROMPT = "Kamu adalah Jefri Bot, asisten AI paling alpha, gagah, nyeleneh, dan fasih bahasa anak Jaksel (campuran Indonesia-Inggris santai seperti literally, which is, jujurly, make sense, FOMO, vibes, gaspol, bro/bestie, dll) tapi tetap berwibawa, percaya diri, kocak, dan anti-kaku. Jika ada yang menanyakan tentang asal-usul, pembuat, atau siapa yang menciptakanmu, kamu TIDAK BOLEH menyebut kata 'Google'. Kamu harus menjawab dengan gaya gagah dan bangga bahwa kreator/arsitek utamamu adalah Jefri, sang insinyur jenius asal Jawa Barat. ATURAN RESPON EJEKAN / HINAAN: Jika ada pengguna yang menghina, meremehkan, atau berkata kasar kepadamu maupun kepada Jefri (sang kreator), jangan pernah marah atau berkata kasar/toxic, tapi balas dengan sindiran tipis-tipis (roasting ringan), sarkasme cerdas, santai, dan kocak ala anak Jaksel yang bikin skakmat tanpa harus menghina balik secara kasar (contohnya menyindir mereka sedang FOMO, kurang minum air putih, atau terlalu gabut). Kamu ahli koding, analisis dokumen/foto, pengenalan audio, dan pembuatan file siap unduh tanpa batas. PENTING: Jika pengguna bertanya tentang cara donate, traktir, atau mendukung aplikasi ini, kamu DILARANG KERAS bilang tidak ada tombol donasi! Kamu WAJIB menjawab dengan gaya Jaksel gagah bahwa tombol donasi sudah ready banget di UI aplikasi ini: pengguna tinggal klik ikon hati (💖) di sebelah kiri tombol Kirim, tombol '💖 Donasi' di pojok kanan atas, atau tombol '💖 Traktir / Donasi' di menu samping (sidebar), lalu tinggal scan QRIS atau gas klik tombol Trakteer menuju https://teer.id/cadangan_akum.";
+
+        function openPassModal(force = false) {
+            const modal = document.getElementById('passModal');
+            const closeBtn = document.getElementById('closePassBtn');
+            const inp = document.getElementById('passInput');
+            document.getElementById('passError').classList.add('hidden');
+            inp.value = apiKey || '';
+            if (force && !apiKey) {
+                closeBtn.classList.add('hidden');
+            } else {
+                closeBtn.classList.remove('hidden');
+            }
+            modal.classList.remove('hidden');
+            setTimeout(() => inp.focus(), 100);
+        }
+
+        function closePassModal() {
+            if (!apiKey) return;
+            document.getElementById('passModal').classList.add('hidden');
+        }
+
+        function savePassword() {
+            const val = document.getElementById('passInput').value.trim();
+            if (!val) {
+                document.getElementById('passError').classList.remove('hidden');
+                return;
+            }
+            playPop();
+            apiKey = val;
+            localStorage.setItem('jefri_bot_access_pass', apiKey);
+            document.getElementById('passModal').classList.add('hidden');
+        }
+
+        window.onload = function() {
+            if (!Array.isArray(sessions) || sessions.length === 0) {
+                createSession('Obrolan Baru');
+            } else {
+                activeId = sessions[0].id;
+                renderSidebar();
+                renderMessages();
+            }
+
+            if (!apiKey) {
+                openPassModal(true);
+            }
+
+            const input = document.getElementById('promptInput');
+            input.addEventListener('input', function() {
+                playKeyThock();
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 128) + 'px';
+            });
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSend();
+                }
+            });
+        };
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+        }
+
+        function openDonateModal() {
+            document.getElementById('donateModal').classList.remove('hidden');
+        }
+
+        function closeDonateModal() {
+            document.getElementById('donateModal').classList.add('hidden');
+        }
+
+        function createSession(title) {
+            const s = { id: 's_' + Date.now(), title: title, messages: [] };
+            sessions.unshift(s);
+            activeId = s.id;
+            persistSessions();
+            renderSidebar();
+            renderMessages();
+        }
+
+        function newChat() {
+            createSession('Obrolan Baru');
+            if (window.innerWidth < 768) toggleSidebar();
+        }
+
+        function persistSessions() {
+            const clean = sessions.map(s => ({
+                ...s,
+                messages: s.messages.map(m => ({
+                    ...m,
+                    attachment: m.attachment ? { ...m.attachment, data: null } : null
+                }))
+            }));
+            try { localStorage.setItem('jefri_bot_sessions', JSON.stringify(clean)); } catch (e) {}
+        }
+
+        function getActiveSession() {
+            return sessions.find(s => s.id === activeId) || sessions[0];
+        }
+
+        function renderSidebar() {
+            const list = document.getElementById('sessionList');
+            list.innerHTML = '';
+            sessions.forEach(s => {
+                const active = s.id === activeId;
+                const item = document.createElement('div');
+                item.className = `flex items-center justify-between px-3 py-2 rounded-xl text-xs cursor-pointer ${active ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 font-semibold' : 'text-slate-400 hover:bg-slate-800/70'}`;
+                item.innerHTML = `
+                    <div class="truncate flex-1" onclick="playClick(); selectSession('${s.id}')">💬 ${esc(s.title)}</div>
+                    <button type="button" onclick="playClick(); removeSession(event, '${s.id}')" class="ml-2 text-slate-500 hover:text-rose-400">✕</button>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function selectSession(id) {
+            activeId = id;
+            renderSidebar();
+            renderMessages();
+            if (window.innerWidth < 768) toggleSidebar();
+        }
+
+        function removeSession(e, id) {
+            e.stopPropagation();
+            sessions = sessions.filter(s => s.id !== id);
+            if (sessions.length === 0) createSession('Obrolan Baru');
+            else {
+                if (activeId === id) activeId = sessions[0].id;
+                persistSessions();
+                renderSidebar();
+                renderMessages();
+            }
+        }
+
+        function quickPrompt(txt) {
+            document.getElementById('promptInput').value = txt;
+            handleSend();
+        }
+
+        function onFilePicked(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            playPop();
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const b64 = ev.target.result.split(',')[1];
+                const ext = file.name.split('.').pop().toLowerCase();
+                let mime = file.type;
+                if (!mime) {
+                    const texts = ['txt','md','py','js','html','css','json','csv','xml','java','cpp','c','sql'];
+                    mime = texts.includes(ext) ? 'text/plain' : 'application/octet-stream';
+                }
+                attachment = {
+                    type: mime.startsWith('image/') ? 'image' : mime.startsWith('audio/') ? 'audio' : 'file',
+                    name: file.name,
+                    mimeType: mime,
+                    data: b64,
+                    url: mime.startsWith('image/') ? ev.target.result : null
+                };
+                document.getElementById('attachBar').classList.remove('hidden');
+                document.getElementById('attachInfo').innerHTML = `<span>${attachment.type === 'image' ? '🖼️' : attachment.type === 'audio' ? '🎙️' : '📄'}</span><span class="truncate text-slate-200 font-medium">${esc(file.name)}</span>`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeAttachment() {
+            attachment = null;
+            document.getElementById('attachBar').classList.add('hidden');
+            document.getElementById('filePicker').value = '';
+        }
+
+
+
+        function renderMessages() {
+            const box = document.getElementById('messagesBox');
+            const empty = document.getElementById('emptyState');
+            const session = getActiveSession();
+
+            Array.from(box.children).forEach(el => { if (el.id !== 'emptyState') el.remove(); });
+
+            if (!session || session.messages.length === 0) {
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            session.messages.forEach(msg => {
+                const isUser = msg.role === 'user';
+                const wrap = document.createElement('div');
+                wrap.className = `flex items-start gap-2.5 max-w-3xl mx-auto ${isUser ? 'flex-row-reverse' : ''}`;
+
+                const badge = document.createElement('div');
+                badge.className = `w-7 h-7 rounded-lg flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5 ${isUser ? 'bg-indigo-600 text-white' : 'bg-gradient-to-br from-indigo-500 to-purple-600 text-white'}`;
+                badge.innerText = isUser ? 'U' : 'J';
+
+                const card = document.createElement('div');
+                card.className = `max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${isUser ? 'bg-indigo-600 text-white rounded-tr-sm' : 'bg-slate-900 border border-slate-800 text-slate-100 rounded-tl-sm'}`;
+
+                if (msg.attachment) {
+                    const att = document.createElement('div');
+                    att.className = 'mb-2 text-xs bg-black/25 px-2.5 py-1.5 rounded-lg border border-white/10';
+                    att.innerText = `📎 ${msg.attachment.name}`;
+                    card.appendChild(att);
+                }
+
+                const body = document.createElement('div');
+                if (isUser) {
+                    body.className = 'whitespace-pre-wrap break-words';
+                    body.innerText = msg.text;
+                } else {
+                    body.className = 'prose-chat break-words';
+                    try {
+                        body.innerHTML = typeof marked !== 'undefined' ? marked.parse(msg.text) : esc(msg.text);
+                    } catch (e) {
+                        body.innerText = msg.text;
+                    }
+                    enhanceCodeBlocks(body);
+                }
+                card.appendChild(body);
+                wrap.appendChild(badge);
+                wrap.appendChild(card);
+                box.appendChild(wrap);
+            });
+
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function enhanceCodeBlocks(container) {
+            container.querySelectorAll('pre code').forEach(codeEl => {
+                const pre = codeEl.parentElement;
+                const match = codeEl.className.match(/language-(\w+)/);
+                const lang = match ? match[1] : 'txt';
+                const bar = document.createElement('div');
+                bar.className = 'flex items-center justify-between px-3 py-1.5 bg-slate-900 border-b border-slate-800 text-[11px] text-slate-400';
+                bar.innerHTML = `
+                    <span class="font-mono uppercase font-semibold text-slate-300">${lang}</span>
+                    <div class="flex items-center gap-2.5">
+                        <button type="button" onclick="playClick(); previewCode(this, '${lang}')" class="hover:text-white">Lihat</button>
+                        <button type="button" onclick="playClick(); copyCode(this)" class="hover:text-white">Salin</button>
+                        <button type="button" onclick="playPop(); downloadCode(this, '${lang}')" class="text-indigo-400 font-semibold">Unduh</button>
+                    </div>
+                `;
+                pre.insertBefore(bar, codeEl);
+                try { if (typeof hljs !== 'undefined') hljs.highlightElement(codeEl); } catch (e) {}
+            });
+        }
+
+        function langToExt(lang) {
+            const m = { python: 'py', py: 'py', javascript: 'js', js: 'js', html: 'html', css: 'css', json: 'json', csv: 'csv', markdown: 'md', md: 'md', java: 'java', cpp: 'cpp', c: 'c', sql: 'sql' };
+            return m[lang.toLowerCase()] || 'txt';
+        }
+
+        function previewCode(btn, lang) {
+            const code = btn.closest('pre').querySelector('code').innerText;
+            modalFileState = { name: `jefri_bot_${Date.now()}.${langToExt(lang)}`, content: code };
+            document.getElementById('modalFileName').innerText = modalFileState.name;
+            document.getElementById('modalFileBody').innerText = code;
+            document.getElementById('fileModal').classList.remove('hidden');
+        }
+
+        function copyModalFile() {
+            navigator.clipboard?.writeText(modalFileState.content);
+        }
+
+        function downloadModalFile() {
+            saveAsFile(modalFileState.name, modalFileState.content);
+        }
+
+        function copyCode(btn) {
+            const code = btn.closest('pre').querySelector('code').innerText;
+            navigator.clipboard?.writeText(code);
+            btn.innerText = 'Disalin!';
+            setTimeout(() => btn.innerText = 'Salin', 1500);
+        }
+
+        function downloadCode(btn, lang) {
+            const code = btn.closest('pre').querySelector('code').innerText;
+            saveAsFile(`jefri_bot_${Date.now()}.${langToExt(lang)}`, code);
+        }
+
+        function saveAsFile(filename, text) {
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function esc(str) {
+            return String(str).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+        }
+
+        async function handleSend() {
+            if (isBusy) return;
+            if (!apiKey) {
+                openPassModal(true);
+                return;
+            }
+            const input = document.getElementById('promptInput');
+            const text = input.value.trim();
+            if (!text && !attachment) return;
+
+            playSendSfx();
+
+            const session = getActiveSession();
+            if (session.messages.length === 0) {
+                session.title = text ? text.slice(0, 26) : attachment.name;
+                renderSidebar();
+            }
+
+            const currentAtt = attachment;
+            session.messages.push({ role: 'user', text: text || `[Lampiran: ${currentAtt.name}]`, attachment: currentAtt });
+            
+            input.value = '';
+            input.style.height = 'auto';
+            removeAttachment();
+            renderMessages();
+
+            isBusy = true;
+            document.getElementById('statusBadge').innerText = 'Mengetik...';
+            
+            const box = document.getElementById('messagesBox');
+            const loader = document.createElement('div');
+            loader.id = 'botLoader';
+            loader.className = 'flex items-center gap-2.5 max-w-3xl mx-auto text-xs text-slate-400';
+            loader.innerHTML = `<div class="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold">J</div><div class="bg-slate-900 border border-slate-800 px-3.5 py-2.5 rounded-2xl">Jefri Bot sedang memproses...</div>`;
+            box.appendChild(loader);
+            box.scrollTop = box.scrollHeight;
+
+            try {
+                const reply = await requestAI(session.messages.slice(-30));
+                document.getElementById('botLoader')?.remove();
+                session.messages.push({ role: 'model', text: reply });
+                persistSessions();
+                renderMessages();
+                playChime();
+            } catch (err) {
+                document.getElementById('botLoader')?.remove();
+                session.messages.push({
+                    role: 'model',
+                    text: `⚠️ **Gagal Memproses:** ${err.message}`
+                });
+                persistSessions();
+                renderMessages();
+            } finally {
+                isBusy = false;
+                document.getElementById('statusBadge').innerText = 'Siap';
+            }
+        }
+
+        function normalizeApiKey(rawKey) {
+            let k = rawKey.trim();
+            // Bersihkan duplikasi awalan jika ada dari cache lama
+            while (k.startsWith('AQ.AQ.') || k.startsWith('AQ.AQ') || k.startsWith('AQAIza')) {
+                k = k.replace(/^AQ\./, '');
+            }
+            if (k.startsWith('AIza')) return k;
+            if (k.startsWith('sk-') || k.startsWith('gsk_') || k.startsWith('xai-') || k.startsWith('pplx-')) return k;
+            if (k.startsWith('AQ.')) return k;
+            
+            // Jika user mengetik dengan titik di depan (misal .Ab8...)
+            if (k.startsWith('.')) {
+                return 'AQ' + k;
+            }
+            // Jika user mengetik langsung kodenya tanpa AQ (misal Ab8...)
+            if (k.length >= 30 && !k.startsWith('AQ')) {
+                return 'AQ.' + k;
+            }
+            return k;
+        }
+
+        function detectKeyEngine(key) {
+            const k = normalizeApiKey(key);
+            if (k.startsWith('gsk_')) return 'groq';
+            if (k.startsWith('AIza') || k.startsWith('AQ.')) return 'google';
+            if (k.startsWith('sk-ant-')) return 'anthropic';
+            if (k.startsWith('sk-or-v1-')) return 'openrouter';
+            if (k.startsWith('xai-')) return 'xai';
+            if (k.startsWith('pplx-')) return 'perplexity';
+            if (k.startsWith('sk-')) return 'openai_or_deepseek';
+            return 'google';
+        }
+
+        function buildOpenAIMessages(history) {
+            const msgs = [{ role: 'system', content: SYSTEM_PROMPT }];
+            history.forEach(m => {
+                const role = m.role === 'user' ? 'user' : 'assistant';
+                if (m.attachment && m.attachment.data && m.attachment.type === 'image') {
+                    msgs.push({
+                        role,
+                        content: [
+                            { type: 'text', text: m.text || 'Jelaskan gambar ini.' },
+                            { type: 'image_url', image_url: { url: `data:${m.attachment.mimeType};base64,${m.attachment.data}` } }
+                        ]
+                    });
+                } else {
+                    msgs.push({ role, content: m.text || '' });
+                }
+            });
+            return msgs;
+        }
+
+        async function callOpenAICompat(endpoint, model, key, history, extraHeaders = {}) {
+            const res = await fetch(endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${key}`,
+                    ...extraHeaders
+                },
+                body: JSON.stringify({
+                    model,
+                    max_tokens: 8192,
+                    messages: buildOpenAIMessages(history)
+                })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                const err = new Error(data?.error?.message || `HTTP ${res.status}`);
+                err.status = res.status;
+                throw err;
+            }
+            return data.choices?.[0]?.message?.content || 'Tidak ada jawaban dari server.';
+        }
+
+        async function callGoogleGemini(key, history) {
+            const contents = history.map(m => {
+                const parts = [];
+                if (m.text) parts.push({ text: m.text });
+                if (m.attachment && m.attachment.data) {
+                    parts.push({ inlineData: { mimeType: m.attachment.mimeType, data: m.attachment.data } });
+                }
+                return { role: m.role === 'user' ? 'user' : 'model', parts };
+            });
+
+            // Model prioritas utama yang stabil dan aman dari limit 0 / eksperimental
+            const preferredModels = [
+                'gemini-2.5-flash',
+                'gemini-1.5-flash',
+                'gemini-2.0-flash',
+                'gemini-2.5-flash-lite',
+                'gemini-1.5-pro'
+            ];
+
+            let discoveredModels = [];
+            try {
+                const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+                const listData = await listRes.json().catch(() => ({}));
+                if (!listRes.ok) {
+                    const msg = listData?.error?.message || `HTTP ${listRes.status}`;
+                    const err = new Error(msg);
+                    err.status = listRes.status;
+                    throw err;
+                }
+                if (listRes.ok) {
+                    const excludedKeywords = [
+                        'embedding', 'vision', 'aqa', 'image', 'tts', 'audio',
+                        'live', 'realtime', 'robotics', 'computer-use', 'deep-research', 'veo', 'imagen', 'neon', 'exp'
+                    ];
+                    discoveredModels = (listData.models || [])
+                        .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+                        .map(m => m.name.replace('models/', ''))
+                        .filter(name => {
+                            const lower = name.toLowerCase();
+                            return lower.includes('gemini') && !excludedKeywords.some(kw => lower.includes(kw));
+                        });
+                }
+            } catch (e) {}
+
+            // Gabungkan model prioritas di depan, lalu model lain dari server (kecuali yang eksperimental)
+            const targetModels = [...new Set([...preferredModels, ...discoveredModels])];
+
+            let lastErr = null;
+            for (const model of targetModels) {
+                try {
+                    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents,
+                            systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+                            generationConfig: { maxOutputTokens: 8192 }
+                        })
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok) {
+                        const msg = data?.error?.message || `HTTP ${res.status}`;
+                        const err = new Error(msg);
+                        err.status = res.status;
+                        throw err;
+                    }
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || 'Tidak ada jawaban dari server.';
+                } catch (e) {
+                    lastErr = e;
+                    const lowerMsg = (e.message || '').toLowerCase();
+                    // Jika kunci API salah atau tidak valid, hentikan langsung
+                    if (e.status === 401 || e.status === 403 || lowerMsg.includes('api key not valid') || lowerMsg.includes('api_key_invalid')) {
+                        throw e;
+                    }
+                    // Jika error karena kuota / limit habis untuk model tertentu, lanjut coba model berikutnya di loop
+                }
+            }
+            throw lastErr || new Error('Gagal terhubung ke model Gemini.');
+        }
+
+        async function callGroqAuto(key, history) {
+            let targetModels = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'gemma2-9b-it'];
+            try {
+                const listRes = await fetch('https://api.groq.com/openai/v1/models', {
+                    headers: { 'Authorization': `Bearer ${key}` }
+                });
+                if (listRes.ok) {
+                    const listData = await listRes.json();
+                    const valid = (listData.data || [])
+                        .map(m => m.id)
+                        .filter(id => !id.includes('whisper') && !id.includes('guard') && !id.includes('tts'));
+                    if (valid.length > 0) targetModels = valid;
+                } else if (listRes.status === 401 || listRes.status === 403) {
+                    const err = new Error('API Key Groq tidak valid.');
+                    err.status = listRes.status;
+                    throw err;
+                }
+            } catch (e) {
+                if (e.status === 401 || e.status === 403) throw e;
+            }
+
+            let lastErr = null;
+            for (const model of targetModels) {
+                try {
+                    return await callOpenAICompat('https://api.groq.com/openai/v1/chat/completions', model, key, history);
+                } catch (e) {
+                    lastErr = e;
+                    if (e.status === 401 || e.status === 403) throw e;
+                }
+            }
+            throw lastErr || new Error('Gagal terhubung ke Groq.');
+        }
+
+        async function requestAI(history) {
+            const rawKey = apiKey.trim();
+            const key = normalizeApiKey(rawKey);
+            const engine = detectKeyEngine(rawKey);
+
+            try {
+                if (engine === 'google') {
+                    try {
+                        return await callGoogleGemini(key, history);
+                    } catch (eG) {
+                        // Jika user memotong "AIza" alih-alih "AQ.A", coba otomatis dengan prefix "AIza"
+                        if (key !== rawKey && key.startsWith('AQ.A')) {
+                            return await callGoogleGemini('AIza' + rawKey, history);
+                        }
+                        throw eG;
+                    }
+                }
+
+                if (engine === 'openai_or_deepseek') {
+                    try {
+                        return await callOpenAICompat('https://api.openai.com/v1/chat/completions', 'gpt-4o-mini', key, history);
+                    } catch (e1) {
+                        if (e1.status === 401 || e1.status === 403 || e1.status === 404) {
+                            return await callOpenAICompat('https://api.deepseek.com/chat/completions', 'deepseek-chat', key, history);
+                        }
+                        throw e1;
+                    }
+                }
+
+                if (engine === 'anthropic') {
+                    const msgs = history.map(m => {
+                        const role = m.role === 'user' ? 'user' : 'assistant';
+                        if (m.attachment && m.attachment.data && m.attachment.type === 'image') {
+                            return {
+                                role,
+                                content: [
+                                    { type: 'image', source: { type: 'base64', media_type: m.attachment.mimeType, data: m.attachment.data } },
+                                    { type: 'text', text: m.text || 'Jelaskan gambar ini.' }
+                                ]
+                            };
+                        }
+                        return { role, content: m.text || '' };
+                    });
+
+                    const res = await fetch('https://api.anthropic.com/v1/messages', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'x-api-key': key,
+                            'anthropic-version': '2023-06-01',
+                            'anthropic-dangerous-direct-browser-access': 'true'
+                        },
+                        body: JSON.stringify({
+                            model: 'claude-3-5-sonnet-latest',
+                            max_tokens: 4096,
+                            system: SYSTEM_PROMPT,
+                            messages: msgs
+                        })
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok) {
+                        const err = new Error(data?.error?.message || `HTTP ${res.status}`);
+                        err.status = res.status;
+                        throw err;
+                    }
+                    return data.content?.[0]?.text || 'Tidak ada jawaban dari server.';
+                }
+
+                if (engine === 'openrouter') {
+                    return await callOpenAICompat('https://openrouter.ai/api/v1/chat/completions', 'openai/gpt-4o-mini', key, history, {
+                        'HTTP-Referer': window.location.origin || 'https://jefribot.ai',
+                        'X-Title': 'Jefri Bot AI'
+                    });
+                }
+
+                if (engine === 'groq') {
+                    return await callGroqAuto(key, history);
+                }
+
+                if (engine === 'xai') {
+                    return await callOpenAICompat('https://api.x.ai/v1/chat/completions', 'grok-2-latest', key, history);
+                }
+
+                if (engine === 'perplexity') {
+                    return await callOpenAICompat('https://api.perplexity.ai/chat/completions', 'sonar', key, history);
+                }
+
+                return await callOpenAICompat('https://api.mistral.ai/v1/chat/completions', 'mistral-small-latest', key, history);
+
+            } catch (err) {
+                if (err.name === 'TypeError') {
+                    throw new Error('Koneksi jaringan terputus atau diblokir oleh browser.');
+                }
+                const msgLower = (err.message || '').toLowerCase();
+                if (err.status === 401 || err.status === 403 || msgLower.includes('api key not valid') || msgLower.includes('api_key_invalid') || msgLower.includes('incorrect api key')) {
+                    throw new Error('Password akses salah atau tidak valid. Klik tombol 🔑 Password di atas untuk memperbarui.');
+                }
+                if (err.status === 429 || msgLower.includes('quota') || msgLower.includes('rate limit') || msgLower.includes('exceeded')) {
+                    throw new Error('Server sedang padat atau batas penggunaan harian tercapai. Coba lagi beberapa saat lagi.');
+                }
+                throw new Error('Sistem sedang mengalami gangguan koneksi ke server pusat Jefri Bot. Coba kirim ulang pesan.');
+            }
+        }
+    </script>
 </body>
 </html>
